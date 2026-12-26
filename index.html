@@ -1,0 +1,2485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFFFFF" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" id="meta-apple-status" />
+  <meta name="apple-mobile-web-app-title" content="PLAN 15D" />
+  <link rel="apple-touch-icon" href="logo.jpg" />
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <title>PLAN 15D — Gestión TikTok</title>
+
+  <style>
+    /* =====================================================================
+       THEME TOKENS — PURE MONOCHROME (LIGHT DEFAULT + INVERTED DARK MODE)
+       ===================================================================== */
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F5F5F5;
+      --surface-hover: #ECECEC;
+      --fg: #000000;
+      --fg-inv: #FFFFFF;
+      --border: #E5E5E5;
+      --border-strong: #000000;
+      --muted: #525252;
+      --subtle: #737373;
+      --overlay: rgba(0, 0, 0, 0.55);
+      --radius: 8px;
+      --radius-sm: 6px;
+      --font: "Helvetica Now Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    html.dark {
+      --bg: #000000;
+      --surface: #0A0A0A;
+      --surface-hover: #141414;
+      --fg: #FFFFFF;
+      --fg-inv: #000000;
+      --border: #262626;
+      --border-strong: #FFFFFF;
+      --muted: #A3A3A3;
+      --subtle: #737373;
+      --overlay: rgba(255, 255, 255, 0.14);
+    }
+
+    /* =====================================================================
+       BASE RESET & TYPOGRAPHY
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.35;
+      overflow-x: hidden;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: 0;
+      touch-action: manipulation;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--fg);
+      outline-offset: 2px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Scrollbar hide for horizontal pill strips */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Remove native number spinners */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    /* =====================================================================
+       LAYOUT SHELL (MOBILE-FIRST, 640px MAX ON DESKTOP)
+       ===================================================================== */
+    .app-shell {
+      max-width: 640px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(82px + env(safe-area-inset-bottom));
+    }
+
+    /* Sticky Top Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-left {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    .header-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.12s ease, border-color 0.12s ease;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:active {
+      background: var(--surface);
+      transform: scale(0.97);
+    }
+
+    .content-area {
+      padding: 16px;
+      flex: 1;
+    }
+
+    /* Sticky Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .bottom-nav-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .nav-tab {
+      min-height: 58px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--muted);
+      position: relative;
+      transition: color 0.12s ease;
+    }
+
+    .nav-tab.active {
+      color: var(--fg);
+      font-weight: 800;
+    }
+
+    .nav-tab.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 20%;
+      right: 20%;
+      height: 2px;
+      background: var(--fg);
+    }
+
+    /* =====================================================================
+       SHARED UI PRIMITIVES
+       ===================================================================== */
+    .btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      transition: background 0.12s ease, opacity 0.12s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--fg);
+      color: var(--fg-inv);
+      border-color: var(--fg);
+    }
+
+    .btn-surface {
+      background: var(--surface);
+      border-color: var(--border);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 10px;
+      font-size: 11px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      white-space: nowrap;
+    }
+
+    .badge-solid {
+      background: var(--fg);
+      color: var(--fg-inv);
+      border-color: var(--fg);
+    }
+
+    .badge-outline {
+      background: transparent;
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .card-surface {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 0 0 8px 0;
+    }
+
+    /* Form elements */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      font-size: 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .select {
+      background-image: linear-gradient(45deg, transparent 50%, var(--fg) 50%), linear-gradient(135deg, var(--fg) 50%, transparent 50%);
+      background-position: calc(100% - 18px) calc(50% - 2px), calc(100% - 13px) calc(50% - 2px);
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+      padding-right: 32px;
+    }
+
+    .textarea {
+      min-height: 82px;
+      resize: vertical;
+      line-height: 1.4;
+    }
+
+    /* =====================================================================
+       TAB 1: PLAN 15D
+       ===================================================================== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px;
+    }
+
+    .kpi-label {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .kpi-bar {
+      width: 100%;
+      height: 3px;
+      background: var(--border);
+      border-radius: 2px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+
+    .kpi-bar-fill {
+      height: 100%;
+      background: var(--fg);
+      transition: width 0.2s ease;
+    }
+
+    /* Horizontal Day Selector Pills */
+    .day-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+
+    .day-pill {
+      flex-shrink: 0;
+      min-width: 56px;
+      min-height: 52px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 8px;
+      position: relative;
+      transition: all 0.12s ease;
+    }
+
+    .day-pill.active {
+      background: var(--fg);
+      color: var(--fg-inv);
+      border-color: var(--fg);
+    }
+
+    .day-pill-num {
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .day-pill-date {
+      font-size: 9px;
+      font-weight: 500;
+      margin-top: 2px;
+      opacity: 0.78;
+    }
+
+    .day-pill-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--fg);
+      margin-top: 3px;
+    }
+
+    .day-pill.active .day-pill-dot {
+      background: var(--fg-inv);
+    }
+
+    /* Filter Pills */
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+      padding-bottom: 2px;
+    }
+
+    .filter-chip {
+      flex-shrink: 0;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-chip.active {
+      background: var(--fg);
+      color: var(--fg-inv);
+      border-color: var(--fg);
+      font-weight: 700;
+    }
+
+    /* Account Card */
+    .account-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .acc-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .acc-meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .acc-handle {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .acc-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 3px 0 0 0;
+    }
+
+    .acc-schedule-tag {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Prominent A EDITAR HOY Block */
+    .edit-today-box {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .edit-today-info {
+      min-width: 0;
+    }
+
+    .edit-today-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .edit-today-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .auto-chip {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--fg);
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .stepper-btn {
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .stepper-btn:active {
+      background: var(--surface-hover);
+    }
+
+    .stepper-val {
+      min-width: 34px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 800;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      height: 40px;
+      line-height: 40px;
+    }
+
+    .stepper-sm .stepper-btn {
+      width: 36px;
+      height: 36px;
+      font-size: 16px;
+    }
+
+    .stepper-sm .stepper-val {
+      min-width: 28px;
+      height: 36px;
+      line-height: 36px;
+      font-size: 14px;
+    }
+
+    /* Stock Row */
+    .stock-row {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .stock-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .stock-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    /* Checklist Slots */
+    .slots-section {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .slots-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .slots-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .slot-item {
+      min-height: 44px;
+      min-width: 92px;
+      flex: 1 1 calc(33.33% - 8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      transition: all 0.12s ease;
+    }
+
+    .slot-item.checked {
+      background: var(--surface);
+      border-color: var(--fg);
+    }
+
+    .slot-box {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid var(--fg);
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--bg);
+    }
+
+    .slot-item.checked .slot-box {
+      background: var(--fg);
+      color: var(--fg-inv);
+    }
+
+    .slot-time {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .slot-item.checked .slot-time {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    /* =====================================================================
+       TAB 2: REFERENCIAS
+       ===================================================================== */
+    .ref-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      background: var(--bg);
+    }
+
+    .ref-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 6px 0 4px 0;
+    }
+
+    .ref-notes {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+      white-space: pre-wrap;
+    }
+
+    .ref-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* =====================================================================
+       TAB 3: ALERTAS
+       ===================================================================== */
+    .alert-day-group {
+      margin-bottom: 16px;
+    }
+
+    .alert-day-header {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--fg);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .alert-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .alert-time {
+      font-weight: 800;
+      min-width: 44px;
+      font-size: 12px;
+    }
+
+    .alert-text {
+      flex: 1;
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    /* =====================================================================
+       MODAL & TOAST
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: var(--overlay);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px 12px 0 0;
+      padding: 18px 16px calc(20px + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 640px) {
+      .modal-sheet {
+        border-radius: 10px;
+        padding: 20px;
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 0;
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(74px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(10px);
+      z-index: 80;
+      background: var(--fg);
+      color: var(--fg-inv);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .empty-box {
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 28px 16px;
+      text-align: center;
+      background: var(--surface);
+    }
+
+    .empty-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin: 0 0 6px 0;
+    }
+
+    .empty-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ================================================================
+         STICKY HEADER
+         ================================================================ -->
+    <header class="app-header">
+      <div class="header-left" style="display:flex; align-items:center; gap:10px;">
+        <img src="logo.jpg" alt="Logo" style="width:36px; height:36px; border-radius:8px; object-fit:cover; flex-shrink:0; border:1px solid var(--border);" />
+        <div style="min-width:0;">
+          <h1 class="brand-title" id="header-title">PLAN 15D</h1>
+          <div class="header-subtitle tabular" id="header-subtitle">Dom 27 Dic 2026</div>
+        </div>
+      </div>
+      <button type="button" class="icon-btn" id="btn-theme" aria-label="Cambiar tema claro u oscuro">
+        <!-- SVG injected by JS -->
+      </button>
+    </header>
+
+    <!-- ================================================================
+         MAIN TAB CONTENT
+         ================================================================ -->
+    <main class="content-area">
+      <!-- TAB 1: PLAN 15D -->
+      <section id="view-plan" aria-label="Plan 15 días"></section>
+
+      <!-- TAB 2: REFERENCIAS -->
+      <section id="view-refs" class="hidden" aria-label="Referencias de contenido"></section>
+
+      <!-- TAB 3: ALERTAS -->
+      <section id="view-alerts" class="hidden" aria-label="Alertas 15 días"></section>
+
+      <!-- TAB 4: CUENTAS -->
+      <section id="view-accounts" class="hidden" aria-label="Gestión de cuentas"></section>
+    </main>
+
+    <!-- ================================================================
+         STICKY BOTTOM NAVIGATION (4 TABS)
+         ================================================================ -->
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <div class="bottom-nav-inner">
+        <button type="button" class="nav-tab active" data-tab="plan">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Plan 15D</span>
+        </button>
+
+        <button type="button" class="nav-tab" data-tab="refs">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Referencias</span>
+        </button>
+
+        <button type="button" class="nav-tab" data-tab="alerts">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span>Alertas</span>
+        </button>
+
+        <button type="button" class="nav-tab" data-tab="accounts">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+            <line x1="4" y1="21" x2="4" y2="14"></line>
+            <line x1="4" y1="10" x2="4" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12" y2="3"></line>
+            <line x1="20" y1="21" x2="20" y2="16"></line>
+            <line x1="20" y1="12" x2="20" y2="3"></line>
+            <line x1="1" y1="14" x2="7" y2="14"></line>
+            <line x1="9" y1="8" x2="15" y2="8"></line>
+            <line x1="17" y1="16" x2="23" y2="16"></line>
+          </svg>
+          <span>Cuentas</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- MODAL CONTAINER -->
+  <div id="modal-root" class="modal-backdrop hidden" role="dialog" aria-modal="true"></div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =====================================================================
+       CONSTANTS & ICONS
+       ===================================================================== */
+    const STORAGE_KEY = "tiktok_plan15d_v2";
+    const THEME_KEY = "tiktok_plan15d_theme";
+
+    const ICONS = {
+      sun: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`,
+      moon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`,
+      check: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"><polyline points="20 6 9 17 4 12"></polyline></svg>`,
+      ext: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>`,
+      copy: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`,
+      download: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>`,
+      plus: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>`,
+      close: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`,
+    };
+
+    const FREQ_PRESETS = [
+      { id: "5h_3", label: "Cada 5h (3/día): 12:00, 17:00, 22:00", short: "Cada 5h", slots: ["12:00", "17:00", "22:00"] },
+      { id: "5h_4", label: "Cada 5h (4/día): 12:00, 17:00, 22:00, 03:00", short: "Cada 5h", slots: ["12:00", "17:00", "22:00", "03:00"] },
+      { id: "6h_2", label: "Cada 6h (2/día): 12:00, 18:00", short: "Cada 6h", slots: ["12:00", "18:00"] },
+      { id: "6h_3", label: "Cada 6h (3/día): 12:00, 18:00, 00:00", short: "Cada 6h", slots: ["12:00", "18:00", "00:00"] },
+      { id: "8h_2", label: "Cada 8h (2/día): 12:00, 20:00", short: "Cada 8h", slots: ["12:00", "20:00"] },
+      { id: "12h_2", label: "Cada 12h (2/día): 12:00, 00:00", short: "Cada 12h", slots: ["12:00", "00:00"] },
+      { id: "24h_1", label: "1x día: 12:00", short: "Cada 24h (1x)", slots: ["12:00"] },
+      { id: "custom", label: "Personalizado (HH:MM separados por coma)", short: "Personalizado", slots: [] },
+    ];
+
+    const REF_CATEGORIES = ["Hook", "Formato", "Viral", "Audio", "Guion", "Edición"];
+    const DAY_NAMES_ES = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+    const MONTH_NAMES_ES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+
+    /* =====================================================================
+       DEFAULT STATE (5 EXAMPLE ACCOUNTS + 2 REFERENCES EACH)
+       ===================================================================== */
+    function createDefaultState() {
+      return {
+        startDate: "2026-12-27",
+        totalDays: 15,
+        selectedDay: 1,
+        planFilter: "all", // all | pending | editing
+        activeTab: "plan",
+        selectedRefAccountId: "",
+        selectedRefCategory: "Todas",
+        alertDayFilter: "all", // all | 1..15
+        alertAccountFilter: "all",
+        alertTemplate: "[{dia}] Subir · {cuenta} · {hora}",
+        accounts: [
+          {
+            id: "acc_alpha",
+            handle: "@cuenta_alpha",
+            status: "Escalada",
+            desc: "Historias virales / storytelling (ejemplo)",
+            freqLabel: "Cada 5h",
+            slots: ["12:00", "17:00", "22:00"],
+            driveUrl: "",
+            ready: 1,
+            raw: 6,
+            defaultToEditToday: 2,
+          },
+          {
+            id: "acc_beta",
+            handle: "@cuenta_beta",
+            status: "Escalada",
+            desc: "Clips rápidos de alto impacto (ejemplo)",
+            freqLabel: "Cada 5h",
+            slots: ["12:00", "17:00", "22:00"],
+            driveUrl: "",
+            ready: 2,
+            raw: 4,
+            defaultToEditToday: 1,
+          },
+          {
+            id: "acc_gamma",
+            handle: "@cuenta_gamma",
+            status: "En crecimiento",
+            desc: "Curiosidades / formato narrado (ejemplo)",
+            freqLabel: "Cada 6h",
+            slots: ["12:00", "18:00"],
+            driveUrl: "",
+            ready: 0,
+            raw: 5,
+            defaultToEditToday: 2,
+          },
+          {
+            id: "acc_delta",
+            handle: "@cuenta_delta",
+            status: "En crecimiento",
+            desc: "Drama animado / retención alta (ejemplo)",
+            freqLabel: "Cada 8h",
+            slots: ["12:00", "20:00"],
+            driveUrl: "",
+            ready: 1,
+            raw: 3,
+            defaultToEditToday: 1,
+          },
+          {
+            id: "acc_epsilon",
+            handle: "@cuenta_epsilon",
+            status: "Nueva",
+            desc: "Testeo de nicho / warmup (ejemplo)",
+            freqLabel: "Cada 24h (1x)",
+            slots: ["12:00"],
+            driveUrl: "",
+            ready: 0,
+            raw: 2,
+            defaultToEditToday: 1,
+          },
+        ],
+        // checks[dateKey][accountId][slot] = boolean
+        checks: {},
+        // editOverrides[dateKey][accountId] = number
+        editOverrides: {
+          "2026-12-27": {
+            acc_alpha: 2,
+            acc_beta: 1,
+            acc_gamma: 2,
+            acc_delta: 1,
+            acc_epsilon: 1,
+          },
+        },
+        references: [
+          {
+            id: "ref_1",
+            accountId: "acc_alpha",
+            title: "Hook de contradicción directa en los primeros 1.5s",
+            category: "Hook",
+            url: "",
+            notes: "Abrir con la consecuencia final antes de contar el inicio. Subtítulos centrados, cortes cada 2 segundos.",
+          },
+          {
+            id: "ref_2",
+            accountId: "acc_alpha",
+            title: "Estructura 3 actos de 65s para monetización",
+            category: "Guion",
+            url: "",
+            notes: "0-5s Hook fuerte · 5-45s Escalada con micro-giro a los 25s · 45-65s Remate + pregunta abierta.",
+          },
+          {
+            id: "ref_3",
+            accountId: "acc_beta",
+            title: "Zoom dinámico + efecto swoosh en cada corte",
+            category: "Edición",
+            url: "",
+            notes: "Mantener el ritmo alto. Escala 100% -> 108% en frases clave para sostener retención.",
+          },
+          {
+            id: "ref_4",
+            accountId: "acc_beta",
+            title: "Clip de impacto sin intro hablada",
+            category: "Viral",
+            url: "",
+            notes: "Arrancar directo en la acción visual con texto superior de 4 palabras máximo.",
+          },
+          {
+            id: "ref_5",
+            accountId: "acc_gamma",
+            title: "Lista inversa 3 -> 1 dejando lo mejor al final",
+            category: "Formato",
+            url: "",
+            notes: "Avisar al segundo 3 que el punto 1 es el más raro. Ideal para videos >60s.",
+          },
+          {
+            id: "ref_6",
+            accountId: "acc_gamma",
+            title: "Música de tensión grave a -18dB",
+            category: "Audio",
+            url: "",
+            notes: "Voz en -3dB con compresión suave para que se entienda perfecto en altavoz de celular.",
+          },
+          {
+            id: "ref_7",
+            accountId: "acc_delta",
+            title: "Diálogo rápido con pausa dramática antes del giro",
+            category: "Guion",
+            url: "",
+            notes: "Usar silencio de 0.4s antes de revelar el dato principal. Sube el watch time medio.",
+          },
+          {
+            id: "ref_8",
+            accountId: "acc_delta",
+            title: "Primer frame expresivo + texto en alto contraste",
+            category: "Hook",
+            url: "",
+            notes: "Evitar fondos recargados en el primer segundo para frenar el scroll.",
+          },
+          {
+            id: "ref_9",
+            accountId: "acc_epsilon",
+            title: "Testeo A/B del mismo guion con dos hooks",
+            category: "Formato",
+            url: "",
+            notes: "Subir versión A y evaluar retención a 3s antes de escalar a 2x/día.",
+          },
+          {
+            id: "ref_10",
+            accountId: "acc_epsilon",
+            title: "Referencia de video corto de 35s en tendencia",
+            category: "Viral",
+            url: "",
+            notes: "Analizar velocidad de lectura y cantidad de cambios de plano.",
+          },
+        ],
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = createDefaultState();
+        return {
+          ...def,
+          ...parsed,
+          accounts: Array.isArray(parsed.accounts) ? parsed.accounts : def.accounts,
+          references: Array.isArray(parsed.references) ? parsed.references : def.references,
+          checks: parsed.checks && typeof parsed.checks === "object" ? parsed.checks : {},
+          editOverrides: parsed.editOverrides && typeof parsed.editOverrides === "object" ? parsed.editOverrides : {},
+        };
+      } catch (e) {
+        return createDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast("Error al guardar");
+      }
+    }
+
+    /* =====================================================================
+       DATE & SCHEDULE HELPERS
+       ===================================================================== */
+    function parseISODate(iso) {
+      const parts = String(iso || "2026-12-27").split("-").map(Number);
+      return new Date(parts[0] || 2026, (parts[1] || 12) - 1, parts[2] || 27);
+    }
+
+    function toDateKey(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getDaysList() {
+      const base = parseISODate(state.startDate);
+      const total = Math.max(1, Math.min(60, Number(state.totalDays) || 15));
+      const days = [];
+      for (let i = 0; i < total; i++) {
+        const dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
+        const dow = DAY_NAMES_ES[dt.getDay()];
+        const dom = dt.getDate();
+        const mon = MONTH_NAMES_ES[dt.getMonth()];
+        const yr = dt.getFullYear();
+        days.push({
+          num: i + 1,
+          label: `D${i + 1}`,
+          dateObj: dt,
+          dateKey: toDateKey(dt),
+          shortDate: `${dom} ${mon}`,
+          medDate: `${dow} ${dom} ${mon}`,
+          fullDate: `${dow} ${dom} ${mon} ${yr}`,
+        });
+      }
+      return days;
+    }
+
+    function getDayInfo(dayNum) {
+      const days = getDaysList();
+      return days.find(d => d.num === dayNum) || days[0];
+    }
+
+    function isSlotChecked(dateKey, accId, slot) {
+      return Boolean(state.checks?.[dateKey]?.[accId]?.[slot]);
+    }
+
+    function getPendingUploads(dateKey, acc) {
+      const slots = Array.isArray(acc.slots) ? acc.slots : [];
+      let pending = 0;
+      for (const s of slots) {
+        if (!isSlotChecked(dateKey, acc.id, s)) pending++;
+      }
+      return pending;
+    }
+
+    function getAutoEditTarget(dateKey, acc) {
+      const pending = getPendingUploads(dateKey, acc);
+      const ready = Number(acc.ready) || 0;
+      return Math.max(0, pending - ready);
+    }
+
+    function isEditOverridden(dateKey, accId) {
+      return state.editOverrides?.[dateKey] && Object.prototype.hasOwnProperty.call(state.editOverrides[dateKey], accId);
+    }
+
+    function getEditTarget(dateKey, acc) {
+      if (isEditOverridden(dateKey, acc.id)) {
+        return Math.max(0, Number(state.editOverrides[dateKey][acc.id]) || 0);
+      }
+      return getAutoEditTarget(dateKey, acc);
+    }
+
+    function getStatusBadgeClass(status) {
+      const s = String(status || "").toLowerCase();
+      if (s === "escalada") return "badge badge-solid";
+      if (s === "en crecimiento" || s === "crecimiento") return "badge";
+      return "badge badge-outline";
+    }
+
+    function formatStatusShort(status) {
+      const s = String(status || "").toLowerCase();
+      if (s === "en crecimiento") return "CRECIMIENTO";
+      return String(status || "NUEVA").toUpperCase();
+    }
+
+    /* =====================================================================
+       UTILITIES: ESCAPE, TOAST, COPY, THEME
+       ===================================================================== */
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("show");
+      }, 2100);
+    }
+
+    function copyText(text, successMsg = "Copiado") {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {
+        showToast("No se pudo copiar");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      const isDark = saved === "dark";
+      document.documentElement.classList.toggle("dark", isDark);
+      updateThemeUI(isDark);
+    }
+
+    function toggleTheme() {
+      const isDark = !document.documentElement.classList.contains("dark");
+      document.documentElement.classList.toggle("dark", isDark);
+      localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+      updateThemeUI(isDark);
+    }
+
+    function updateThemeUI(isDark) {
+      const btn = document.getElementById("btn-theme");
+      if (btn) btn.innerHTML = isDark ? ICONS.sun : ICONS.moon;
+      const metaTheme = document.getElementById("meta-theme-color");
+      if (metaTheme) metaTheme.setAttribute("content", isDark ? "#000000" : "#FFFFFF");
+      const metaApple = document.getElementById("meta-apple-status");
+      if (metaApple) metaApple.setAttribute("content", isDark ? "black" : "default");
+    }
+
+    /* =====================================================================
+       MODAL SYSTEM (ZERO NATIVE ALERT / CONFIRM)
+       ===================================================================== */
+    function openModal(html) {
+      const root = document.getElementById("modal-root");
+      root.innerHTML = `<div class="modal-sheet">${html}</div>`;
+      root.classList.remove("hidden");
+    }
+
+    function closeModal() {
+      const root = document.getElementById("modal-root");
+      root.classList.add("hidden");
+      root.innerHTML = "";
+    }
+
+    document.getElementById("modal-root").addEventListener("click", (e) => {
+      if (e.target.id === "modal-root") closeModal();
+    });
+
+    function openConfirmModal(title, message, confirmLabel, onConfirm) {
+      openModal(`
+        <div class="modal-header">
+          <h3 class="modal-title">${esc(title)}</h3>
+          <button type="button" class="icon-btn" onclick="closeModal()" aria-label="Cerrar">${ICONS.close}</button>
+        </div>
+        <p style="font-size:13px; color:var(--muted); margin:0 0 18px 0;">${esc(message)}</p>
+        <div class="grid-2">
+          <button type="button" class="btn" onclick="closeModal()">Cancelar</button>
+          <button type="button" class="btn btn-primary" id="confirm-action-btn">${esc(confirmLabel)}</button>
+        </div>
+      `);
+      document.getElementById("confirm-action-btn").onclick = () => {
+        closeModal();
+        onConfirm();
+      };
+    }
+
+    /* =====================================================================
+       NAVIGATION & RENDER ORCHESTRATOR
+       ===================================================================== */
+    function switchTab(tab) {
+      state.activeTab = tab;
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function renderHeader() {
+      const titleEl = document.getElementById("header-title");
+      const subEl = document.getElementById("header-subtitle");
+      const day = getDayInfo(state.selectedDay);
+
+      if (state.activeTab === "plan") {
+        titleEl.textContent = `PLAN ${state.totalDays}D`;
+        subEl.textContent = `${day.label} · ${day.fullDate}`;
+      } else if (state.activeTab === "refs") {
+        titleEl.textContent = "REFERENCIAS";
+        subEl.textContent = "Biblioteca por cuenta";
+      } else if (state.activeTab === "alerts") {
+        titleEl.textContent = "ALERTAS";
+        subEl.textContent = `Ciclo ${state.totalDays} días · Desde 12:00`;
+      } else {
+        titleEl.textContent = "CUENTAS";
+        subEl.textContent = `${state.accounts.length} configuradas`;
+      }
+    }
+
+    function renderAll() {
+      // Update bottom nav active state
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === state.activeTab);
+      });
+
+      // Toggle views
+      document.getElementById("view-plan").classList.toggle("hidden", state.activeTab !== "plan");
+      document.getElementById("view-refs").classList.toggle("hidden", state.activeTab !== "refs");
+      document.getElementById("view-alerts").classList.toggle("hidden", state.activeTab !== "alerts");
+      document.getElementById("view-accounts").classList.toggle("hidden", state.activeTab !== "accounts");
+
+      renderHeader();
+
+      if (state.activeTab === "plan") renderPlanView();
+      else if (state.activeTab === "refs") renderRefsView();
+      else if (state.activeTab === "alerts") renderAlertsView();
+      else if (state.activeTab === "accounts") renderAccountsView();
+    }
+
+    /* =====================================================================
+       TAB 1: PLAN 15D RENDERER (STRICTLY NO REFERENCES SECTION HERE)
+       ===================================================================== */
+    function renderPlanView() {
+      const container = document.getElementById("view-plan");
+      const days = getDaysList();
+      const day = getDayInfo(state.selectedDay);
+      const dk = day.dateKey;
+
+      // Day KPIs
+      let doneToday = 0;
+      let totalToday = 0;
+      let totalEditToday = 0;
+
+      state.accounts.forEach(acc => {
+        const slots = acc.slots || [];
+        totalToday += slots.length;
+        slots.forEach(s => {
+          if (isSlotChecked(dk, acc.id, s)) doneToday++;
+        });
+        totalEditToday += getEditTarget(dk, acc);
+      });
+
+      // Global 15D Progress KPI
+      let globalDone = 0;
+      let globalTotal = 0;
+      days.forEach(d => {
+        state.accounts.forEach(acc => {
+          const slots = acc.slots || [];
+          globalTotal += slots.length;
+          slots.forEach(s => {
+            if (isSlotChecked(d.dateKey, acc.id, s)) globalDone++;
+          });
+        });
+      });
+      const globalPct = globalTotal > 0 ? Math.round((globalDone / globalTotal) * 100) : 0;
+
+      // Filter accounts
+      let filtered = state.accounts.slice();
+      if (state.planFilter === "pending") {
+        filtered = filtered.filter(acc => getPendingUploads(dk, acc) > 0);
+      } else if (state.planFilter === "editing") {
+        filtered = filtered.filter(acc => getEditTarget(dk, acc) > 0);
+      }
+
+      // Day selector pills HTML
+      const pillsHtml = days.map(d => {
+        let dTotal = 0;
+        let dDone = 0;
+        state.accounts.forEach(acc => {
+          const slots = acc.slots || [];
+          dTotal += slots.length;
+          slots.forEach(s => {
+            if (isSlotChecked(d.dateKey, acc.id, s)) dDone++;
+          });
+        });
+        const isComplete = dTotal > 0 && dDone === dTotal;
+        const active = d.num === day.num ? "active" : "";
+        return `
+          <button type="button" class="day-pill ${active}" onclick="selectDay(${d.num})">
+            <span class="day-pill-num tabular">${d.label}</span>
+            <span class="day-pill-date tabular">${d.shortDate}</span>
+            ${isComplete ? `<span class="day-pill-dot" title="Día completo"></span>` : ""}
+          </button>
+        `;
+      }).join("");
+
+      // Account cards HTML
+      const cardsHtml = filtered.length === 0
+        ? `<div class="empty-box">
+            <p class="empty-title">Sin cuentas en este filtro</p>
+            <p class="empty-sub">Cambiá a "Todas" para ver la operación completa del día.</p>
+          </div>`
+        : filtered.map(acc => {
+            const slots = acc.slots || [];
+            const pending = getPendingUploads(dk, acc);
+            const ready = Number(acc.ready) || 0;
+            const raw = Number(acc.raw) || 0;
+            const editTarget = getEditTarget(dk, acc);
+            const overridden = isEditOverridden(dk, acc.id);
+            const missingToCover = Math.max(0, pending - ready);
+
+            const slotsHtml = slots.map(slot => {
+              const checked = isSlotChecked(dk, acc.id, slot);
+              return `
+                <button type="button" class="slot-item ${checked ? "checked" : ""}" onclick="toggleSlot('${dk}', '${acc.id}', '${esc(slot)}')">
+                  <span class="slot-box">${checked ? ICONS.check : ""}</span>
+                  <span class="slot-time tabular">${esc(slot)}</span>
+                </button>
+              `;
+            }).join("");
+
+            const driveBtn = acc.driveUrl
+              ? `<a href="${esc(acc.driveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Drive ${ICONS.ext}</a>`
+              : `<button type="button" class="btn btn-sm" onclick="promptSetDrive('${acc.id}')">Drive ${ICONS.ext}</button>`;
+
+            return `
+              <article class="card">
+                <div class="acc-header">
+                  <div style="min-width:0;">
+                    <div class="acc-meta-row">
+                      <span class="${getStatusBadgeClass(acc.status)}">${esc(formatStatusShort(acc.status))}</span>
+                      <span class="acc-schedule-tag tabular">${esc(acc.freqLabel)} · 12:00+</span>
+                    </div>
+                    <h2 class="acc-handle">${esc(acc.handle)}</h2>
+                    <p class="acc-desc">${esc(acc.desc)}</p>
+                  </div>
+                  ${driveBtn}
+                </div>
+
+                <!-- PROMINENT A EDITAR HOY ROW -->
+                <div class="edit-today-box">
+                  <div class="edit-today-info">
+                    <div class="edit-today-title">
+                      <span>A editar hoy</span>
+                      ${overridden ? `<button type="button" class="auto-chip" onclick="resetEditOverride('${dk}', '${acc.id}')">Auto</button>` : ""}
+                    </div>
+                    <div class="edit-today-sub tabular">
+                      ${missingToCover > 0 ? `Faltan para cubrir hoy: ${missingToCover}` : "Stock suficiente para hoy"}
+                    </div>
+                  </div>
+                  <div class="stepper">
+                    <button type="button" class="stepper-btn" onclick="adjustEditTarget('${dk}', '${acc.id}', -1)" aria-label="Restar a editar hoy">−</button>
+                    <span class="stepper-val tabular">${editTarget}</span>
+                    <button type="button" class="stepper-btn" onclick="adjustEditTarget('${dk}', '${acc.id}', 1)" aria-label="Sumar a editar hoy">+</button>
+                  </div>
+                </div>
+
+                <!-- COMPACT STOCK ROW -->
+                <div class="stock-row">
+                  <div class="stock-item">
+                    <span class="stock-label">Listos</span>
+                    <div class="stepper stepper-sm">
+                      <button type="button" class="stepper-btn" onclick="adjustStock('${acc.id}', 'ready', -1)" aria-label="Restar listos">−</button>
+                      <span class="stepper-val tabular">${ready}</span>
+                      <button type="button" class="stepper-btn" onclick="adjustStock('${acc.id}', 'ready', 1)" aria-label="Sumar listos">+</button>
+                    </div>
+                  </div>
+                  <div class="stock-item">
+                    <span class="stock-label">Crudos</span>
+                    <div class="stepper stepper-sm">
+                      <button type="button" class="stepper-btn" onclick="adjustStock('${acc.id}', 'raw', -1)" aria-label="Restar crudos">−</button>
+                      <span class="stepper-val tabular">${raw}</span>
+                      <button type="button" class="stepper-btn" onclick="adjustStock('${acc.id}', 'raw', 1)" aria-label="Sumar crudos">+</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- DAILY UPLOAD CHECKLIST -->
+                <div class="slots-section">
+                  <div class="slots-header">
+                    <span class="section-label" style="margin:0;">Checklist de subida (${day.label})</span>
+                    <span class="acc-schedule-tag tabular">${slots.length - pending}/${slots.length}</span>
+                  </div>
+                  <div class="slots-grid">${slotsHtml}</div>
+                </div>
+              </article>
+            `;
+          }).join("");
+
+      container.innerHTML = `
+        <!-- KPI STRIP -->
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">Subidas hoy</div>
+            <div class="kpi-value tabular">${doneToday}/${totalToday}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">A editar hoy</div>
+            <div class="kpi-value tabular">${totalEditToday}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Progreso ${state.totalDays}D</div>
+            <div class="kpi-value tabular">${globalPct}%</div>
+            <div class="kpi-bar"><div class="kpi-bar-fill" style="width:${globalPct}%;"></div></div>
+          </div>
+        </div>
+
+        <!-- DAY SELECTOR -->
+        <div class="day-strip no-scrollbar" id="day-strip">${pillsHtml}</div>
+
+        <!-- QUICK FILTERS -->
+        <div class="filter-row no-scrollbar">
+          <button type="button" class="filter-chip ${state.planFilter === "all" ? "active" : ""}" onclick="setPlanFilter('all')">Todas</button>
+          <button type="button" class="filter-chip ${state.planFilter === "pending" ? "active" : ""}" onclick="setPlanFilter('pending')">Pendientes</button>
+          <button type="button" class="filter-chip ${state.planFilter === "editing" ? "active" : ""}" onclick="setPlanFilter('editing')">Con edición hoy</button>
+        </div>
+
+        <!-- ACCOUNT CARDS -->
+        <div class="account-list">${cardsHtml}</div>
+      `;
+
+      // Scroll active day pill into view smoothly
+      const activePill = container.querySelector(".day-pill.active");
+      if (activePill) {
+        activePill.scrollIntoView({ behavior: "instant", inline: "center", block: "nearest" });
+      }
+    }
+
+    function selectDay(num) {
+      state.selectedDay = num;
+      saveState();
+      renderHeader();
+      renderPlanView();
+    }
+
+    function setPlanFilter(filter) {
+      state.planFilter = filter;
+      saveState();
+      renderPlanView();
+    }
+
+    function toggleSlot(dateKey, accId, slot) {
+      if (!state.checks[dateKey]) state.checks[dateKey] = {};
+      if (!state.checks[dateKey][accId]) state.checks[dateKey][accId] = {};
+      state.checks[dateKey][accId][slot] = !state.checks[dateKey][accId][slot];
+      saveState();
+      renderPlanView();
+    }
+
+    function adjustStock(accId, field, delta) {
+      const acc = state.accounts.find(a => a.id === accId);
+      if (!acc) return;
+      acc[field] = Math.max(0, (Number(acc[field]) || 0) + delta);
+      saveState();
+      renderPlanView();
+    }
+
+    function adjustEditTarget(dateKey, accId, delta) {
+      const acc = state.accounts.find(a => a.id === accId);
+      if (!acc) return;
+      const current = getEditTarget(dateKey, acc);
+      if (!state.editOverrides[dateKey]) state.editOverrides[dateKey] = {};
+      state.editOverrides[dateKey][accId] = Math.max(0, current + delta);
+      saveState();
+      renderPlanView();
+    }
+
+    function resetEditOverride(dateKey, accId) {
+      if (state.editOverrides?.[dateKey]) {
+        delete state.editOverrides[dateKey][accId];
+      }
+      saveState();
+      renderPlanView();
+      showToast("Modo automático restaurado");
+    }
+
+    function promptSetDrive(accId) {
+      openConfirmModal(
+        "Google Drive no configurado",
+        "Esta cuenta todavía no tiene enlace a su carpeta de Drive. ¿Querés editarla en la pestaña Cuentas?",
+        "Ir a Cuentas",
+        () => {
+          switchTab("accounts");
+          openAccountModal(accId);
+        }
+      );
+    }
+
+    /* =====================================================================
+       TAB 2: REFERENCIAS RENDERER
+       ===================================================================== */
+    function renderRefsView() {
+      const container = document.getElementById("view-refs");
+      const selectedAcc = state.accounts.find(a => a.id === state.selectedRefAccountId) || null;
+
+      // Account selector pills + dropdown
+      const pillsHtml = state.accounts.map(acc => `
+        <button type="button" class="filter-chip ${acc.id === state.selectedRefAccountId ? "active" : ""}" onclick="selectRefAccount('${acc.id}')">
+          ${esc(acc.handle)}
+        </button>
+      `).join("");
+
+      const optionsHtml = `<option value="">— Seleccionar cuenta —</option>` + state.accounts.map(acc => `
+        <option value="${acc.id}" ${acc.id === state.selectedRefAccountId ? "selected" : ""}>
+          ${esc(acc.handle)} (${esc(acc.status)})
+        </option>
+      `).join("");
+
+      let panelHtml = "";
+
+      if (!selectedAcc) {
+        panelHtml = `
+          <div class="empty-box" style="margin-top:16px;">
+            <p class="empty-title">Sin cuenta seleccionada</p>
+            <p class="empty-sub">Seleccioná una cuenta arriba para ver y gestionar sus referencias de contenido.</p>
+          </div>
+        `;
+      } else {
+        const accRefs = state.references.filter(r => r.accountId === selectedAcc.id);
+        const catFiltered = state.selectedRefCategory === "Todas"
+          ? accRefs
+          : accRefs.filter(r => r.category === state.selectedRefCategory);
+
+        const catChipsHtml = ["Todas", ...REF_CATEGORIES].map(cat => `
+          <button type="button" class="filter-chip ${state.selectedRefCategory === cat ? "active" : ""}" onclick="setRefCategory('${cat}')">
+            ${cat}
+          </button>
+        `).join("");
+
+        const refsListHtml = catFiltered.length === 0
+          ? `<div class="empty-box">
+              <p class="empty-title">Sin referencias en esta categoría</p>
+              <p class="empty-sub">Agregá hooks, formatos o enlaces virales para ${esc(selectedAcc.handle)}.</p>
+            </div>`
+          : catFiltered.map(r => `
+              <article class="ref-card">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                  <span class="badge">${esc(r.category)}</span>
+                </div>
+                <h3 class="ref-title">${esc(r.title)}</h3>
+                ${r.notes ? `<p class="ref-notes">${esc(r.notes)}</p>` : ""}
+                <div class="ref-actions">
+                  <button type="button" class="btn btn-sm" onclick="copyRef('${r.id}')">${ICONS.copy} Copiar</button>
+                  ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">${ICONS.ext} Abrir</a>` : ""}
+                  <button type="button" class="btn btn-sm" onclick="openRefModal('${selectedAcc.id}', '${r.id}')">Editar</button>
+                  <button type="button" class="btn btn-sm" onclick="confirmDeleteRef('${r.id}')">Eliminar</button>
+                </div>
+              </article>
+            `).join("");
+
+        panelHtml = `
+          <div class="card-surface" style="margin-top:14px; margin-bottom:14px;">
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
+              <div>
+                <div class="acc-meta-row">
+                  <span class="${getStatusBadgeClass(selectedAcc.status)}">${esc(formatStatusShort(selectedAcc.status))}</span>
+                  <span class="acc-schedule-tag tabular">${accRefs.length} referencia${accRefs.length === 1 ? "" : "s"}</span>
+                </div>
+                <h2 class="acc-handle">${esc(selectedAcc.handle)}</h2>
+                <p class="acc-desc">${esc(selectedAcc.desc)}</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openRefModal('${selectedAcc.id}')">
+                ${ICONS.plus} Nueva
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-row no-scrollbar">${catChipsHtml}</div>
+          <div class="account-list">${refsListHtml}</div>
+        `;
+      }
+
+      container.innerHTML = `
+        <h2 class="section-label">Referencias de contenido</h2>
+        <div class="field" style="margin-bottom:10px;">
+          <select class="select" onchange="selectRefAccount(this.value)" aria-label="Seleccionar cuenta">
+            ${optionsHtml}
+          </select>
+        </div>
+        <div class="filter-row no-scrollbar" style="margin-bottom:0;">
+          ${pillsHtml}
+        </div>
+        ${panelHtml}
+      `;
+    }
+
+    function selectRefAccount(accId) {
+      state.selectedRefAccountId = accId;
+      state.selectedRefCategory = "Todas";
+      saveState();
+      renderRefsView();
+    }
+
+    function setRefCategory(cat) {
+      state.selectedRefCategory = cat;
+      saveState();
+      renderRefsView();
+    }
+
+    function copyRef(refId) {
+      const r = state.references.find(x => x.id === refId);
+      if (!r) return;
+      const text = r.notes ? `${r.title}\n${r.notes}` : r.title;
+      copyText(text, "Referencia copiada");
+    }
+
+    function openRefModal(accId, refId = "") {
+      const existing = refId ? state.references.find(r => r.id === refId) : null;
+      const catOptions = REF_CATEGORIES.map(c =>
+        `<option value="${c}" ${(existing?.category || "Hook") === c ? "selected" : ""}>${c}</option>`
+      ).join("");
+
+      openModal(`
+        <div class="modal-header">
+          <h3 class="modal-title">${existing ? "Editar referencia" : "Nueva referencia"}</h3>
+          <button type="button" class="icon-btn" onclick="closeModal()" aria-label="Cerrar">${ICONS.close}</button>
+        </div>
+        <form class="form-stack" id="ref-form">
+          <div class="field">
+            <label>Título / Hook *</label>
+            <input type="text" class="input" id="rf-title" required value="${esc(existing?.title || "")}" placeholder="Ej: Hook de contradicción en 1.5s" />
+          </div>
+          <div class="field">
+            <label>Categoría</label>
+            <select class="select" id="rf-cat">${catOptions}</select>
+          </div>
+          <div class="field">
+            <label>Enlace (Opcional)</label>
+            <input type="url" class="input" id="rf-url" value="${esc(existing?.url || "")}" placeholder="https://www.tiktok.com/..." />
+          </div>
+          <div class="field">
+            <label>Notas / Estructura</label>
+            <textarea class="textarea" id="rf-notes" placeholder="Puntos clave, cortes, ritmo, CTA...">${esc(existing?.notes || "")}</textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Guardar referencia</button>
+        </form>
+      `);
+
+      document.getElementById("ref-form").onsubmit = (e) => {
+        e.preventDefault();
+        const title = document.getElementById("rf-title").value.trim();
+        const category = document.getElementById("rf-cat").value;
+        const url = document.getElementById("rf-url").value.trim();
+        const notes = document.getElementById("rf-notes").value.trim();
+        if (!title) return;
+
+        if (existing) {
+          existing.title = title;
+          existing.category = category;
+          existing.url = url;
+          existing.notes = notes;
+          showToast("Referencia actualizada");
+        } else {
+          state.references.unshift({
+            id: "ref_" + Date.now(),
+            accountId: accId,
+            title,
+            category,
+            url,
+            notes,
+          });
+          showToast("Referencia agregada");
+        }
+        saveState();
+        closeModal();
+        renderRefsView();
+      };
+    }
+
+    function confirmDeleteRef(refId) {
+      openConfirmModal(
+        "Eliminar referencia",
+        "¿Querés borrar esta referencia de forma permanente?",
+        "Eliminar",
+        () => {
+          state.references = state.references.filter(r => r.id !== refId);
+          saveState();
+          renderRefsView();
+          showToast("Referencia eliminada");
+        }
+      );
+    }
+
+    /* =====================================================================
+       TAB 3: ALERTAS (15-DAY GENERATOR + RFC 5545 .ICS EXPORT)
+       ===================================================================== */
+    function formatAlertTitle(template, day, acc, slot) {
+      return String(template || "[{dia}] Subir · {cuenta} · {hora}")
+        .replace(/\{dia\}/g, day.label)
+        .replace(/\{fecha\}/g, day.shortDate)
+        .replace(/\{cuenta\}/g, acc.handle)
+        .replace(/\{hora\}/g, slot)
+        .replace(/\{estado\}/g, acc.status);
+    }
+
+    function buildFilteredAlerts() {
+      const days = getDaysList();
+      const targetDays = state.alertDayFilter === "all"
+        ? days
+        : days.filter(d => String(d.num) === String(state.alertDayFilter));
+
+      const targetAccs = state.alertAccountFilter === "all"
+        ? state.accounts
+        : state.accounts.filter(a => a.id === state.alertAccountFilter);
+
+      const groups = [];
+      let totalCount = 0;
+
+      targetDays.forEach(day => {
+        const items = [];
+        targetAccs.forEach(acc => {
+          (acc.slots || []).forEach(slot => {
+            items.push({
+              day,
+              acc,
+              slot,
+              title: formatAlertTitle(state.alertTemplate, day, acc, slot),
+            });
+          });
+        });
+
+        // Sort chronologically within the day
+        items.sort((a, b) => a.slot.localeCompare(b.slot));
+        if (items.length > 0) {
+          totalCount += items.length;
+          groups.push({ day, items });
+        }
+      });
+
+      return { groups, totalCount };
+    }
+
+    function renderAlertsView() {
+      const container = document.getElementById("view-alerts");
+      const days = getDaysList();
+      const { groups, totalCount } = buildFilteredAlerts();
+
+      const dayOpts = `<option value="all" ${state.alertDayFilter === "all" ? "selected" : ""}>Todos (${state.totalDays} días)</option>` +
+        days.map(d => `<option value="${d.num}" ${String(state.alertDayFilter) === String(d.num) ? "selected" : ""}>${d.label} · ${d.fullDate}</option>`).join("");
+
+      const accOpts = `<option value="all" ${state.alertAccountFilter === "all" ? "selected" : ""}>Todas las cuentas</option>` +
+        state.accounts.map(a => `<option value="${a.id}" ${state.alertAccountFilter === a.id ? "selected" : ""}>${esc(a.handle)}</option>`).join("");
+
+      const previewHtml = groups.length === 0
+        ? `<div class="empty-box"><p class="empty-title">Sin alertas para este filtro</p></div>`
+        : groups.map(g => `
+            <div class="alert-day-group">
+              <div class="alert-day-header tabular">
+                <span>${g.day.label} · ${g.day.medDate}</span>
+                <span>${g.items.length}</span>
+              </div>
+              ${g.items.map(it => `
+                <div class="alert-row">
+                  <span class="alert-time tabular">${esc(it.slot)}</span>
+                  <span class="alert-text">${esc(it.title)}</span>
+                </div>
+              `).join("")}
+            </div>
+          `).join("");
+
+      container.innerHTML = `
+        <div class="card-surface" style="margin-bottom:14px;">
+          <div class="form-stack">
+            <div class="grid-2">
+              <div class="field">
+                <label>Día</label>
+                <select class="select" onchange="setAlertFilter('day', this.value)">${dayOpts}</select>
+              </div>
+              <div class="field">
+                <label>Cuenta</label>
+                <select class="select" onchange="setAlertFilter('acc', this.value)">${accOpts}</select>
+              </div>
+            </div>
+            <div class="field">
+              <label>Plantilla de título ({dia}, {fecha}, {cuenta}, {hora}, {estado})</label>
+              <input type="text" class="input" id="alert-template-input" value="${esc(state.alertTemplate)}" oninput="updateAlertTemplate(this.value)" />
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; font-size:12px;">
+              <span class="muted" style="color:var(--muted);">Total filtradas</span>
+              <strong class="tabular">${totalCount} alertas totales</strong>
+            </div>
+            <div class="grid-2">
+              <button type="button" class="btn" onclick="copyAllAlerts()">${ICONS.copy} Copiar alertas</button>
+              <button type="button" class="btn btn-primary" onclick="downloadICS()">${ICONS.download} Descargar .ICS</button>
+            </div>
+          </div>
+        </div>
+
+        <details class="card" style="margin-bottom:16px; font-size:12px;">
+          <summary style="font-weight:700; cursor:pointer; text-transform:uppercase; font-size:10px; letter-spacing:0.06em;">
+            Cómo importar en iPhone
+          </summary>
+          <p style="color:var(--muted); margin:8px 0 0 0; line-height:1.45;">
+1. Tocá <strong>Descargar .ICS</strong> y abrí el archivo en Safari.<br/>
+2. Tocá <strong>Añadir todos</strong> en la app Calendario de iPhone.<br/>
+3. Cada evento dispara una alerta exacta a la hora con tu título personalizado.
+          </p>
+        </details>
+
+        <div id="alerts-preview-list">${previewHtml}</div>
+      `;
+    }
+
+    function setAlertFilter(type, val) {
+      if (type === "day") state.alertDayFilter = val;
+      if (type === "acc") state.alertAccountFilter = val;
+      saveState();
+      renderAlertsView();
+    }
+
+    function updateAlertTemplate(val) {
+      state.alertTemplate = val;
+      saveState();
+      // Update only preview list so input keeps focus
+      const { groups } = buildFilteredAlerts();
+      const el = document.getElementById("alerts-preview-list");
+      if (!el) return;
+      el.innerHTML = groups.map(g => `
+        <div class="alert-day-group">
+          <div class="alert-day-header tabular">
+            <span>${g.day.label} · ${g.day.medDate}</span>
+            <span>${g.items.length}</span>
+          </div>
+          ${g.items.map(it => `
+            <div class="alert-row">
+              <span class="alert-time tabular">${esc(it.slot)}</span>
+              <span class="alert-text">${esc(it.title)}</span>
+            </div>
+          `).join("")}
+        </div>
+      `).join("");
+    }
+
+    function copyAllAlerts() {
+      const { groups, totalCount } = buildFilteredAlerts();
+      if (totalCount === 0) {
+        showToast("Sin alertas para copiar");
+        return;
+      }
+      const lines = [];
+      groups.forEach(g => {
+        lines.push(`${g.day.label} · ${g.day.fullDate}`);
+        g.items.forEach(it => {
+          lines.push(`- ${it.slot} | ${it.title}`);
+        });
+        lines.push("");
+      });
+      copyText(lines.join("\n").trim(), `${totalCount} alertas copiadas`);
+    }
+
+    function escapeICS(str) {
+      return String(str || "")
+        .replace(/\\/g, "\\\\")
+        .replace(/;/g, "\\;")
+        .replace(/,/g, "\\,")
+        .replace(/\r?\n/g, "\\n");
+    }
+
+    function downloadICS() {
+      const { groups, totalCount } = buildFilteredAlerts();
+      if (totalCount === 0) {
+        showToast("Sin alertas para exportar");
+        return;
+      }
+
+      const lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//PLAN 15D//TikTok Monetization//ES",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "X-WR-CALNAME:PLAN 15D TikTok",
+        "X-WR-TIMEZONE:America/Montevideo",
+      ];
+
+      const nowStamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+
+      groups.forEach(g => {
+        const y = g.day.dateObj.getFullYear();
+        const m = String(g.day.dateObj.getMonth() + 1).padStart(2, "0");
+        const d = String(g.day.dateObj.getDate()).padStart(2, "0");
+
+        g.items.forEach((it, idx) => {
+          const [hhStr, mmStr] = (it.slot || "12:00").split(":");
+          const hh = parseInt(hhStr, 10) || 12;
+          const mm = parseInt(mmStr, 10) || 0;
+
+          const startDT = `${y}${m}${d}T${String(hh).padStart(2, "0")}${String(mm).padStart(2, "0")}00`;
+          const endDate = new Date(y, g.day.dateObj.getMonth(), g.day.dateObj.getDate(), hh, mm + 15);
+          const endDT = `${endDate.getFullYear()}${String(endDate.getMonth() + 1).padStart(2, "0")}${String(endDate.getDate()).padStart(2, "0")}T${String(endDate.getHours()).padStart(2, "0")}${String(endDate.getMinutes()).padStart(2, "0")}00`;
+
+          const editNeeded = getEditTarget(g.day.dateKey, it.acc);
+          const descParts = [
+            `Estado: ${it.acc.status}`,
+            `Nicho: ${it.acc.desc}`,
+            `A editar hoy: ${editNeeded} | Listos: ${it.acc.ready || 0} | Crudos: ${it.acc.raw || 0}`,
+          ];
+          if (it.acc.driveUrl) descParts.push(`Drive: ${it.acc.driveUrl}`);
+
+          const uid = `plan15d-${g.day.dateKey}-${it.acc.id}-${hh}${mm}-${idx}@github.io`;
+
+          lines.push("BEGIN:VEVENT");
+          lines.push(`UID:${uid}`);
+          lines.push(`DTSTAMP:${nowStamp}`);
+          lines.push(`DTSTART;TZID=America/Montevideo:${startDT}`);
+          lines.push(`DTEND;TZID=America/Montevideo:${endDT}`);
+          lines.push(`SUMMARY:${escapeICS(it.title)}`);
+          lines.push(`DESCRIPTION:${escapeICS(descParts.join("\n"))}`);
+          lines.push("BEGIN:VALARM");
+          lines.push("TRIGGER:PT0S");
+          lines.push("ACTION:DISPLAY");
+          lines.push(`DESCRIPTION:${escapeICS(it.title)}`);
+          lines.push("END:VALARM");
+          lines.push("END:VEVENT");
+        });
+      });
+
+      lines.push("END:VCALENDAR");
+
+      const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `plan-${state.totalDays}d-tiktok-alertas.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("ICS descargado");
+    }
+
+    /* =====================================================================
+       TAB 4: CUENTAS & BACKUP RENDERER
+       ===================================================================== */
+    function renderAccountsView() {
+      const container = document.getElementById("view-accounts");
+
+      const listHtml = state.accounts.map(acc => `
+        <article class="card">
+          <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
+            <div style="min-width:0;">
+              <div class="acc-meta-row">
+                <span class="${getStatusBadgeClass(acc.status)}">${esc(formatStatusShort(acc.status))}</span>
+                <span class="acc-schedule-tag tabular">${esc(acc.freqLabel)} · ${(acc.slots || []).join(", ")}</span>
+              </div>
+              <h3 class="acc-handle">${esc(acc.handle)}</h3>
+              <p class="acc-desc">${esc(acc.desc)}</p>
+              <p class="acc-desc tabular" style="margin-top:6px;">
+                Stock: <strong>${acc.ready || 0} listos</strong> · <strong>${acc.raw || 0} crudos</strong>
+              </p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px; flex-shrink:0;">
+              <button type="button" class="btn btn-sm" onclick="openAccountModal('${acc.id}')">Editar</button>
+              <button type="button" class="btn btn-sm" onclick="confirmDeleteAccount('${acc.id}')">Eliminar</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      container.innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+          <h2 class="section-label" style="margin:0;">Cuentas activas</h2>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openAccountModal()">${ICONS.plus} Agregar cuenta</button>
+        </div>
+
+        <div class="account-list" style="margin-bottom:20px;">${listHtml}</div>
+
+        <!-- CONFIGURACIÓN DEL PLAN -->
+        <div class="card-surface" style="margin-bottom:14px;">
+          <h2 class="section-label">Configuración del ciclo</h2>
+          <div class="grid-2">
+            <div class="field">
+              <label>Fecha inicio</label>
+              <input type="date" class="input tabular" value="${esc(state.startDate)}" onchange="updatePlanConfig('startDate', this.value)" />
+            </div>
+            <div class="field">
+              <label>Duración (días)</label>
+              <input type="number" class="input tabular" min="1" max="60" value="${Number(state.totalDays) || 15}" onchange="updatePlanConfig('totalDays', this.value)" />
+            </div>
+          </div>
+        </div>
+
+        <!-- CONVENCIÓN DRIVE -->
+        <div class="card" style="margin-bottom:14px;">
+          <h2 class="section-label">Estructura Google Drive</h2>
+          <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:11px; color:var(--muted); line-height:1.6;">
+            /TIKTOK_15D/@cuenta/01_CRUDOS<br/>
+            /TIKTOK_15D/@cuenta/02_LISTOS<br/>
+            /TIKTOK_15D/@cuenta/03_SUBIDOS
+          </div>
+        </div>
+
+        <!-- BACKUP & RESET -->
+        <div class="card-surface">
+          <h2 class="section-label">Respaldo y datos</h2>
+          <div class="form-stack">
+            <div class="grid-2">
+              <button type="button" class="btn" onclick="exportBackupJSON()">${ICONS.download} Exportar JSON</button>
+              <label class="btn" style="cursor:pointer;">
+                Importar JSON
+                <input type="file" accept="application/json,.json" style="display:none;" onchange="importBackupJSON(event)" />
+              </label>
+            </div>
+            <button type="button" class="btn" onclick="confirmResetDemo()">Restablecer datos de ejemplo</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function updatePlanConfig(field, value) {
+      if (field === "startDate" && value) {
+        state.startDate = value;
+      } else if (field === "totalDays") {
+        const n = Math.max(1, Math.min(60, parseInt(value, 10) || 15));
+        state.totalDays = n;
+        if (state.selectedDay > n) state.selectedDay = n;
+      }
+      saveState();
+      renderHeader();
+      showToast("Guardado");
+    }
+
+    function openAccountModal(accId = "") {
+      const existing = accId ? state.accounts.find(a => a.id === accId) : null;
+      const presetOptions = FREQ_PRESETS.map(p => `<option value="${p.id}">${p.label}</option>`).join("");
+
+      const currentSlotsStr = existing ? (existing.slots || []).join(", ") : "12:00, 17:00, 22:00";
+
+      openModal(`
+        <div class="modal-header">
+          <h3 class="modal-title">${existing ? "Editar cuenta" : "Agregar cuenta"}</h3>
+          <button type="button" class="icon-btn" onclick="closeModal()" aria-label="Cerrar">${ICONS.close}</button>
+        </div>
+        <form class="form-stack" id="acc-form">
+          <div class="field">
+            <label>Handle *</label>
+            <input type="text" class="input" id="af-handle" required value="${esc(existing?.handle || "")}" placeholder="@mi_cuenta" />
+          </div>
+          <div class="field">
+            <label>Estado</label>
+            <select class="select" id="af-status">
+              <option value="Escalada" ${(existing?.status || "Nueva") === "Escalada" ? "selected" : ""}>Escalada</option>
+              <option value="En crecimiento" ${(existing?.status || "") === "En crecimiento" ? "selected" : ""}>En crecimiento</option>
+              <option value="Nueva" ${(existing?.status || "Nueva") === "Nueva" ? "selected" : ""}>Nueva</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Descripción / Nicho</label>
+            <input type="text" class="input" id="af-desc" value="${esc(existing?.desc || "")}" placeholder="Formato o nicho de la cuenta" />
+          </div>
+          <div class="field">
+            <label>Link carpeta Google Drive</label>
+            <input type="url" class="input" id="af-drive" value="${esc(existing?.driveUrl || "")}" placeholder="https://drive.google.com/drive/folders/..." />
+          </div>
+          <div class="field">
+            <label>Preset de frecuencia (desde 12:00)</label>
+            <select class="select" id="af-preset">${presetOptions}</select>
+          </div>
+          <div class="field">
+            <label>Horarios (HH:MM separados por coma)</label>
+            <input type="text" class="input tabular" id="af-slots" value="${esc(currentSlotsStr)}" placeholder="12:00, 17:00, 22:00" />
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label>Stock Listos</label>
+              <input type="number" class="input tabular" id="af-ready" min="0" value="${Number(existing?.ready) || 0}" />
+            </div>
+            <div class="field">
+              <label>Stock Crudos</label>
+              <input type="number" class="input tabular" id="af-raw" min="0" value="${Number(existing?.raw) || 0}" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Guardar cuenta</button>
+        </form>
+      `);
+
+      const presetEl = document.getElementById("af-preset");
+      const slotsEl = document.getElementById("af-slots");
+
+      // Match existing preset if possible
+      const matched = FREQ_PRESETS.find(p => p.slots.join(",") === (existing?.slots || []).join(","));
+      presetEl.value = matched ? matched.id : (existing ? "custom" : "5h_3");
+
+      presetEl.onchange = () => {
+        const p = FREQ_PRESETS.find(x => x.id === presetEl.value);
+        if (p && p.slots.length > 0) {
+          slotsEl.value = p.slots.join(", ");
+        }
+      };
+
+      document.getElementById("acc-form").onsubmit = (e) => {
+        e.preventDefault();
+        let handle = document.getElementById("af-handle").value.trim();
+        if (!handle) return;
+        if (!handle.startsWith("@")) handle = "@" + handle;
+
+        const status = document.getElementById("af-status").value;
+        const desc = document.getElementById("af-desc").value.trim();
+        const driveUrl = document.getElementById("af-drive").value.trim();
+        const ready = Math.max(0, parseInt(document.getElementById("af-ready").value, 10) || 0);
+        const raw = Math.max(0, parseInt(document.getElementById("af-raw").value, 10) || 0);
+
+        const rawSlots = slotsEl.value
+          .split(",")
+          .map(s => s.trim())
+          .filter(s => /^\d{1,2}:\d{2}$/.test(s))
+          .map(s => {
+            const [h, m] = s.split(":");
+            return `${String(Math.min(23, Number(h))).padStart(2, "0")}:${String(Math.min(59, Number(m))).padStart(2, "0")}`;
+          });
+
+        const slots = rawSlots.length > 0 ? rawSlots : ["12:00"];
+        const matchedPreset = FREQ_PRESETS.find(p => p.slots.join(",") === slots.join(","));
+        const freqLabel = matchedPreset ? matchedPreset.short : `${slots.length}x día`;
+
+        if (existing) {
+          existing.handle = handle;
+          existing.status = status;
+          existing.desc = desc;
+          existing.driveUrl = driveUrl;
+          existing.slots = slots;
+          existing.freqLabel = freqLabel;
+          existing.ready = ready;
+          existing.raw = raw;
+          showToast("Cuenta actualizada");
+        } else {
+          state.accounts.push({
+            id: "acc_" + Date.now(),
+            handle,
+            status,
+            desc,
+            driveUrl,
+            slots,
+            freqLabel,
+            ready,
+            raw,
+            defaultToEditToday: 1,
+          });
+          showToast("Cuenta agregada");
+        }
+
+        saveState();
+        closeModal();
+        renderAccountsView();
+        renderHeader();
+      };
+    }
+
+    function confirmDeleteAccount(accId) {
+      const acc = state.accounts.find(a => a.id === accId);
+      if (!acc) return;
+      openConfirmModal(
+        "Eliminar cuenta",
+        `¿Querés eliminar ${acc.handle} y sus referencias asociadas?`,
+        "Eliminar",
+        () => {
+          state.accounts = state.accounts.filter(a => a.id !== accId);
+          state.references = state.references.filter(r => r.accountId !== accId);
+          if (state.selectedRefAccountId === accId) state.selectedRefAccountId = "";
+          if (state.alertAccountFilter === accId) state.alertAccountFilter = "all";
+          saveState();
+          renderAccountsView();
+          renderHeader();
+          showToast("Cuenta eliminada");
+        }
+      );
+    }
+
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `plan-15d-backup-${toDateKey(new Date())}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("JSON exportado");
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ""));
+          if (!Array.isArray(parsed.accounts)) throw new Error("Formato inválido");
+          const def = createDefaultState();
+          state = { ...def, ...parsed };
+          saveState();
+          renderAll();
+          showToast("Backup importado");
+        } catch (err) {
+          showToast("JSON inválido");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function confirmResetDemo() {
+      openConfirmModal(
+        "Restablecer datos",
+        "Se restaurarán las 5 cuentas de ejemplo y sus referencias iniciales.",
+        "Restablecer",
+        () => {
+          state = createDefaultState();
+          saveState();
+          renderAll();
+          showToast("Datos restablecidos");
+        }
+      );
+    }
+
+    /* =====================================================================
+       BOOT
+       ===================================================================== */
+    document.getElementById("btn-theme").addEventListener("click", toggleTheme);
+    document.querySelectorAll(".nav-tab").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    initTheme();
+    renderAll();
+  </script>
+</body>
+</html>
